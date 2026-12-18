@@ -70,8 +70,8 @@ export async function createWorkbook(report: Report): Promise<ExcelJS.Workbook> 
   sheet.getCell('D6').value = `${route}까지 총 ${common.distance || '0'}km (실 주행거리 적용)`
   const headers = [
     new Date(`${common.date}T00:00:00Z`), '기차\n(대전→00)', '기차\n(00→대전)',
-    '주차비\n(과제카드)', '차량임대\n(현장)', '', '숙박비', '식비', '일비', '교통비', '통행료',
-    '현지교통\n(택시)', '주차장', '합계', '비고',
+    '주차비\n(과제카드)', '차량임대\n(현장)', '숙박\n(0.0~0)', '숙박비', '식비', '일비', '교통비', '통행료',
+    '현지교통\n(택시)', '주차장', '합계\n(개인여비)', '비고',
   ]
   headers.forEach((text, index) => {
     const cell = sheet.getRow(7).getCell(index + 2)
@@ -116,10 +116,10 @@ export async function createWorkbook(report: Report): Promise<ExcelJS.Workbook> 
     cardCell.fill = fill(color.green)
     cardCell.font = { name: '맑은 고딕', size: 11, bold: true }
     for (const col of ['H', 'I', 'J', 'K', 'L', 'M', 'N']) sheet.getCell(`${col}${row}`).fill = fill(color.yellow)
-    for (const col of ['H', 'I']) {
-      sheet.getCell(`${col}${row}`).font = { name: '맑은 고딕', size: 11, color: { argb: color.blue } }
+    sheet.getCell(`G${row}`).fill = fill(color.green)
+    for (const col of ['H', 'I', 'J', 'K', 'L']) {
+      sheet.getCell(`${col}${row}`).font = { name: '맑은 고딕', size: 11, bold: true, color: { argb: color.blue } }
     }
-    for (const col of ['J', 'K', 'L']) sheet.getCell(`${col}${row}`).font = { name: '맑은 고딕', size: 11, bold: true }
     sheet.getCell(`O${row}`).font = { name: '맑은 고딕', size: 11, bold: true }
     sheet.getCell(`P${row}`).font = { name: '맑은 고딕', size: 10 }
     sheet.getCell(`P${row}`).alignment = { horizontal: 'center', vertical: 'middle', wrapText: true }
